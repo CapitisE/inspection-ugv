@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="mine_bot">
+  <!-- Materials-->
+  <xacro:include filename="$(find terra_description)/urdf/sam/materials.xacro" />
+  <!-- Base-->  
+  <xacro:include filename="$(find terra_description)/urdf/sam/base/mine_bot_base.xacro" />
+  
+  <!-- Wheels -->
+  <xacro:include filename="$(find terra_description)/urdf/sam/wheels/mine_bot_wheels.xacro" />
+  
+  <!-- Sensors -->
+  <xacro:include filename="$(find terra_description)/urdf/sam/sensors/mine_bot_lidar.xacro" />
+  <xacro:include filename="$(find terra_description)/urdf/sam/sensors/mine_bot_cam.xacro" />
+
+  <!--Function Calls-->
+  <xacro:mine_bot_wheel prefix="left" reflect="1"/>
+  <xacro:mine_bot_wheel prefix="right" reflect="-1"/>
+  <xacro:castor_wheel_link prefix="front" reflect="1"/>
+  <xacro:castor_wheel_link prefix="rear" reflect="-1"/>
+  <xacro:cam_link prefix=""/>
+  <xacro:lidar_link prefix=""/>
+
+</robot>
