@@ -11,6 +11,7 @@
   <!-- Sensors -->
   <xacro:include filename="$(find terra_description)/urdf/sam/sensors/mine_bot_lidar.xacro" />
   <xacro:include filename="$(find terra_description)/urdf/sam/sensors/mine_bot_cam.xacro" />
+  <xacro:include filename="$(find terra_description)/urdf/sam/sensors/mine_bot_gas_sensor.xacro" />
 
   <!--Function Calls-->
   <xacro:mine_bot_wheel prefix="left" reflect="1"/>
@@ -19,5 +20,5 @@
   <xacro:castor_wheel_link prefix="rear" reflect="-1"/>
   <xacro:cam_link prefix=""/>
   <xacro:lidar_link prefix=""/>
-
+  <xacro:gas_sensor_link/>
 </robot>

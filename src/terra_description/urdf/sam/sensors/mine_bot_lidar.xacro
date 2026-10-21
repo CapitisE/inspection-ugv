@@ -1,12 +1,12 @@
 <?xml version="1.0"?>
 
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-<xacro:property name="lidar_mount_height" value="0.225"/>
-<xacro:property name="lidar_mount_length" value="0.6"/>
-<xacro:property name="lidar_mount_width" value="0.6"/>
+<xacro:property name="lidar_mount_height" value="0.0225"/>
+<xacro:property name="lidar_mount_length" value="0.06"/>
+<xacro:property name="lidar_mount_width" value="0.06"/>
 <!-- <xacro:property name="lidar_mount_x_off" value="0.25"/> -->
-<xacro:property name="lidar_radius" value="0.295"/>
-<xacro:property name="lidar_height" value="0.2"/>
+<xacro:property name="lidar_radius" value="0.0295"/>
+<xacro:property name="lidar_height" value="0.02"/>
 
 <xacro:macro name="lidar_link" params="prefix">
       <link name="lidar_mount_link">
@@ -18,12 +18,12 @@
             <material name="grey"/>
         </visual>
 
-        <!-- <collision>
-            <origin xyz="0 0 0.225" rpy="0 0 0"/>
+        <collision>
+            <origin xyz="0 0 ${lidar_mount_height/2}" rpy="0 0 0"/>
             <geometry>
-                <box size="${lidar_mount_length} ${lidar_mount_width} ${lidar_mount_height}"/>
+                <box size="${cam_mount_length - cam_length} ${lidar_mount_width} ${lidar_mount_height}"/>
             </geometry>
-        </collision> -->
+        </collision>
     </link>
 
     <joint name="base_lidar_mount_joint" type="fixed">
@@ -41,12 +41,12 @@
             <material name="blue"/>
         </visual>
 
-        <!-- <collision>
-            <origin xyz="0 0 ${lidar_height/2}" rpy="0 0 0"/>
+        <collision>
+            <origin xyz="0 0 ${-lidar_height/2}" rpy="0 0 0"/>
             <geometry>
                 <cylinder radius="${lidar_radius}" length="${lidar_height}"/>
             </geometry>
-        </collision> -->
+        </collision>
     </link>
 
     <joint name="lidar_mount_joint" type="fixed">

@@ -1,13 +1,13 @@
 <?xml version="1.0"?>
 
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-<xacro:property name="cam_mount_height" value="0.225"/>
-<xacro:property name="cam_mount_length" value="0.8"/>
-<xacro:property name="cam_mount_width" value="0.6"/>
-<xacro:property name="cam_mount_x_off" value="0.45"/>
-<xacro:property name="cam_length" value="0.1"/>
-<xacro:property name="cam_width" value="0.6"/>
-<xacro:property name="cam_height" value="0.1"/>
+<xacro:property name="cam_mount_height" value="0.0225"/>
+<xacro:property name="cam_mount_length" value="0.08"/>
+<xacro:property name="cam_mount_width" value="0.06"/>
+<xacro:property name="cam_mount_x_off" value="0.045"/>
+<xacro:property name="cam_length" value="0.01"/>
+<xacro:property name="cam_width" value="0.06"/>
+<xacro:property name="cam_height" value="0.01"/>
 
 
 
@@ -25,7 +25,7 @@
         </visual>
 
         <collision>
-            <origin xyz="0 0 0.225" rpy="0 0 0"/>
+            <origin xyz="0 0 0.0225" rpy="0 0 0"/>
             <geometry>
                 <box size="${cam_mount_length} ${cam_mount_width} ${cam_mount_height}"/>
             </geometry>

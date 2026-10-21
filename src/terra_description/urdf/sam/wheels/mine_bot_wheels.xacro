@@ -1,10 +1,10 @@
 <?xml version="1.0"?>
 
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-<xacro:property name="wheel_radius" value="0.5"/>
-<xacro:property name="wheel_length" value="0.25"/>
-<xacro:property name="castor_radius" value="0.12"/>
-<xacro:property name="castor_x_off" value="0.75"/>
+<xacro:property name="wheel_radius" value="0.05"/>
+<xacro:property name="wheel_length" value="0.025"/>
+<xacro:property name="castor_radius" value="0.012"/>
+<xacro:property name="castor_x_off" value="0.075"/>
 
 <xacro:macro name="mine_bot_wheel" params="prefix reflect">
 
@@ -44,14 +44,14 @@
                 <sphere radius="${castor_radius}"/>
             </geometry>
             <material name="black"/>
-            <origin xyz="0 0 -0.12" rpy="0 0 0"/>
+            <origin xyz="0 0 -0.012" rpy="0 0 0"/>
         </visual>
 
         <collision>
             <geometry>
-                <sphere radius="0.12"/>
+                <sphere radius="0.012"/>
             </geometry>
-            <origin xyz="0 0 -0.12" rpy="0 0 0"/>
+            <origin xyz="0 0 -0.012" rpy="0 0 0"/>
         </collision>  
     </link>
 
