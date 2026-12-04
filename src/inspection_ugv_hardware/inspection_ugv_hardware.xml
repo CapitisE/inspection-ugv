@@ -1,0 +1,9 @@
+<library path="inspection_ugv_hardware">
+  <class name="inspection_ugv_hardware/InspectionUgvSystem"
+         type="inspection_ugv_hardware::InspectionUgvSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      Inspection UGV's two drive wheels through the Arduino Nano (firmware v2), over MBP v1 on USB serial.
+    </description>
+  </class>
+</library>

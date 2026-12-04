@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Drive wheel: mesh visuals, cylinder collision, solid-cylinder inertia from the yaml mass -->
+  <xacro:macro name="drive_wheel" params="link joint xyz **visuals">
+    <link name="${link}">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="${wheel_mass}"/>
+        <inertia ixx="${wheel_mass * (3 * wheel_radius**2 + wheel_width**2) / 12}" iyy="${0.5 * wheel_mass * wheel_radius**2}" izz="${wheel_mass * (3 * wheel_radius**2 + wheel_width**2) / 12}" ixy="0.0" ixz="0.0" iyz="0.0"/>
+      </inertial>
+      <xacro:insert_block name="visuals"/>
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${joint}" type="continuous">
+      <origin xyz="${xyz}" rpy="0 0 0"/>
+      <parent link="base_link"/>
+      <child link="${link}"/>
+      <axis xyz="0 1 0"/>
+      <limit effort="10" velocity="10"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:drive_wheel link="left_wheel_link" joint="base_left_wheel_joint" xyz="0.000207 ${wheel_separation / 2} 0.000083">
+    <visuals>
+      <visual>
+        <origin xyz="-0.0702 -0.0987 0.032859" rpy="0 0 -3.141593"/>
+        <geometry>
+          <mesh filename="package://inspection_ugv_description/meshes/wheel_65mm.stl" scale="1 1 1"/>
+        </geometry>
+        <material name="grey_2"/>
+      </visual>
+    </visuals>
+  </xacro:drive_wheel>
+
+  <xacro:drive_wheel link="right_wheel_link" joint="base_right_wheel_joint" xyz="-0.000207 ${-wheel_separation / 2} -0.000083">
+    <visuals>
+      <visual>
+        <origin xyz="-0.069786 0.0987 0.033024" rpy="0 0 -3.141593"/>
+        <geometry>
+          <mesh filename="package://inspection_ugv_description/meshes/wheel_65mm_2.stl" scale="1 1 1"/>
+        </geometry>
+        <material name="grey_2"/>
+      </visual>
+    </visuals>
+  </xacro:drive_wheel>
+</robot>

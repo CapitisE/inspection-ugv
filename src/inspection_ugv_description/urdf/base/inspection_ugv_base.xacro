@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- base_footprint sits on the ground; base_link is the robot body -->
+  <!-- One mesh visual. -->
+  <xacro:macro name="base_visual" params="name mesh xyz rpy material">
+    <visual name="${name}">
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <geometry>
+        <mesh filename="package://inspection_ugv_description/meshes/${mesh}" scale="1 1 1"/>
+      </geometry>
+      <material name="${material}"/>
+    </visual>
+  </xacro:macro>
+
+  <link name="base_footprint"/>
+
+  <link name="base_link">
+    <!-- Combined inertial of every part below -->
+    <inertial>
+      <origin xyz="-0.053418 0.000128 0.088613" rpy="0 0 0"/>
+      <mass value="1.044"/>
+      <inertia ixx="0.005579" iyy="0.008058" izz="0.009012" ixy="-0.00001526" ixz="-0.0001396" iyz="-0.000007742"/>
+    </inertial>
+    <xacro:base_visual name="ball_caster_wheel_2" mesh="ball_caster_wheel_2.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="grey"/>
+    <xacro:base_visual name="ball_caster_wheel_2_2" mesh="ball_caster_wheel_2_2.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="grey"/>
+    <xacro:base_visual name="motor_bracket" mesh="motor_bracket.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="white"/>
+    <xacro:base_visual name="motor_bracket_2" mesh="motor_bracket_2.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="white"/>
+    <xacro:base_visual name="chassis_lower" mesh="chassis_lower.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="grey"/>
+    <xacro:base_visual name="chassis_lower_2" mesh="chassis_lower_2.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="grey"/>
+    <xacro:base_visual name="chassis_lower_3" mesh="chassis_lower_3.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="grey"/>
+    <xacro:base_visual name="chassis_lower_4" mesh="chassis_lower_4.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="grey"/>
+    <xacro:base_visual name="chassis_lower_5" mesh="chassis_lower_5.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="grey"/>
+    <xacro:base_visual name="chassis_lower_6" mesh="chassis_lower_6.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="grey"/>
+    <xacro:base_visual name="solid" mesh="solid.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="white"/>
+    <xacro:base_visual name="castor_stand" mesh="castor_stand.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="white"/>
+    <xacro:base_visual name="battery_pack_cover" mesh="battery_pack_cover.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="white"/>
+    <xacro:base_visual name="solid_2" mesh="solid_2.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="white"/>
+    <xacro:base_visual name="tray" mesh="tray.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="white"/>
+    <xacro:base_visual name="chassis_upper" mesh="chassis_upper.stl" xyz="-0.069993 0 0.032941" rpy="0 0 -3.141593" material="white"/>
+
+    <!-- Collision kept simple: a box around the body -->
+    <collision>
+      <origin xyz="-0.05002 0 0.114941" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.22 0.16 0.098"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0"/>
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+  </joint>
+</robot>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="0.000044 -0.000003 0.007465" rpy="0 0 0"/>
+      <mass value="0.04468"/>
+      <inertia ixx="0.00001154" iyy="0.00001158" izz="0.00001881" ixy="2.205e-8" ixz="2.843e-9" iyz="-5.715e-9"/>
+    </inertial>
+    <visual name="l00304570011217s76lidar_upper">
+      <origin xyz="-0.019956 0 -0.129" rpy="0 0 -3.141593"/>
+      <geometry>
+        <mesh filename="package://inspection_ugv_description/meshes/l00304570011217s76lidar_upper.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <visual name="l00304570011217s76lidar_lower">
+      <origin xyz="-0.019956 0 -0.129" rpy="0 0 -3.141593"/>
+      <geometry>
+        <mesh filename="package://inspection_ugv_description/meshes/l00304570011217s76lidar_lower.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+    <visual name="l00304570011217s76lidar_lower_2">
+      <origin xyz="-0.019956 0 -0.129" rpy="0 0 -3.141593"/>
+      <geometry>
+        <mesh filename="package://inspection_ugv_description/meshes/l00304570011217s76lidar_lower_2.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+    <visual name="l00304570011217s76lidar_lower_3">
+      <origin xyz="-0.019956 0 -0.129" rpy="0 0 -3.141593"/>
+      <geometry>
+        <mesh filename="package://inspection_ugv_description/meshes/l00304570011217s76lidar_lower_3.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+    <visual name="l00304570011217s76lidar_lower_4">
+      <origin xyz="-0.019956 0 -0.129" rpy="0 0 -3.141593"/>
+      <geometry>
+        <mesh filename="package://inspection_ugv_description/meshes/l00304570011217s76lidar_lower_4.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+    <visual name="l00304570011217s76lidar_lower_5">
+      <origin xyz="-0.019956 0 -0.129" rpy="0 0 -3.141593"/>
+      <geometry>
+        <mesh filename="package://inspection_ugv_description/meshes/l00304570011217s76lidar_lower_5.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+    <visual name="l00304570011217s76lidar_lower_6">
+      <origin xyz="-0.019956 0 -0.129" rpy="0 0 -3.141593"/>
+      <geometry>
+        <mesh filename="package://inspection_ugv_description/meshes/l00304570011217s76lidar_lower_6.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.032" length="0.035"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <origin xyz="-0.050037 0 0.161941" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+  </joint>
+
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="gpu_lidar">
+      <always_on>true</always_on>
+      <update_rate>10</update_rate>
+      <visualize>false</visualize>
+      <lidar><scan><horizontal>
+        <samples>360</samples><resolution>1</resolution><min_angle>-3.14159</min_angle><max_angle>3.14159</max_angle>
+      </horizontal></scan>
+      <range><min>0.12</min><max>12</max><resolution>0.01</resolution></range>
+      </lidar>
+      <topic>scan</topic>
+      <gz_frame_id>lidar_link</gz_frame_id>
+    </sensor>
+  </gazebo>
+</robot>
